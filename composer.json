@@ -1,0 +1,69 @@
+{
+    "name": "alicerce-framework/at-qrcode",
+    "description": "Generator and validator for the QR code the Portuguese Tax Authority (AT) requires on invoices and other fiscal documents.",
+    "type": "library",
+    "license": "proprietary",
+    "repositories": [
+        {
+            "type": "composer",
+            "url": "https://satis.bluebeetle.pt"
+        }
+    ],
+    "keywords": [
+        "qrcode",
+        "atcud",
+        "portugal",
+        "at",
+        "tax",
+        "compliance"
+    ],
+    "authors": [
+        {
+            "name": "Alicerce",
+            "email": "dev@alicerce.dev"
+        }
+    ],
+    "require": {
+        "php": "^8.4",
+        "ext-gd": "*",
+        "ext-mbstring": "*",
+        "chillerlan/php-qrcode": "^6.0"
+    },
+    "require-dev": {
+        "eufaturo/coding-standards": "dev-main",
+        "khanamiryan/qrcode-detector-decoder": "^2.0",
+        "pestphp/pest": "^5.0"
+    },
+    "autoload": {
+        "psr-4": {
+            "Alicerce\\AtQrCode\\": "src/"
+        }
+    },
+    "autoload-dev": {
+        "psr-4": {
+            "Alicerce\\AtQrCode\\Tests\\": "tests/"
+        }
+    },
+    "scripts": {
+        "test": "./vendor/bin/pest",
+        "test:coverage": [
+            "@putenv PCOV_ENABLED=1",
+            "Composer\\Config::disableProcessTimeout",
+            "./vendor/bin/pest -c phpunit-coverage.xml --coverage"
+        ],
+        "ecs:fix": "./vendor/bin/ecs --fix",
+        "ecs:check": "./vendor/bin/ecs",
+        "phpstan:check": "./vendor/bin/phpstan analyse --ansi",
+        "rector:fix": "./vendor/bin/rector process --ansi",
+        "rector:check": "./vendor/bin/rector process --ansi --dry-run"
+    },
+    "config": {
+        "sort-packages": true,
+        "allow-plugins": {
+            "eufaturo/coding-standards": true,
+            "pestphp/pest-plugin": true
+        }
+    },
+    "minimum-stability": "dev",
+    "prefer-stable": true
+}
