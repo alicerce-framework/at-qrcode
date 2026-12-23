@@ -153,6 +153,9 @@ final class Validator
             Field::IssuerTaxNumber => TaxNumber::isValid($value)
                 ? null
                 : $this->issue(Rule::InvalidIssuerTaxNumber, $field->value, 'Field A needs a valid Portuguese tax number, without the country prefix.'),
+            Field::CustomerTaxNumber => $message->value(Field::CustomerCountry) !== 'PT' || TaxNumber::isValid($value)
+                ? null
+                : $this->issue(Rule::InvalidCustomerTaxNumber, $field->value, "Field B isn't a valid Portuguese tax number, though the customer's country is PT."),
             Field::CustomerCountry => SaftCountries::isCustomerCountry($value)
                 ? null
                 : $this->issue(Rule::InvalidCountry, $field->value, 'Field C needs a two-letter country code, or "Desconhecido".'),

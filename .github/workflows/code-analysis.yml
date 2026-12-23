@@ -51,16 +51,5 @@ jobs:
 
       - name: Install Composer dependencies
         uses: ramsey/composer-install@4.0.0
-        env:
-          COMPOSER_AUTH: |
-            {
-              "github-oauth": {"github.com": "${{ secrets.BLUEBEETLE_BOT_PAT }}"},
-              "http-basic": {
-                "satis.bluebeetle.pt": {
-                  "username": "${{ secrets.SATIS_USERNAME }}",
-                  "password": "${{ secrets.SATIS_PASSWORD }}"
-                }
-              }
-            }
 
       - run: ${{ matrix.actions.run }}

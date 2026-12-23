@@ -5,6 +5,7 @@ declare(strict_types = 1);
 namespace Alicerce\AtQrCode\Rendering;
 
 use Alicerce\AtQrCode\Contracts\RendererInterface;
+use Alicerce\AtQrCode\Exceptions\MissingImageLibraryException;
 use Alicerce\AtQrCode\Message;
 use chillerlan\QRCode\Common\EccLevel;
 use chillerlan\QRCode\Common\Version;
@@ -24,6 +25,16 @@ final class Renderer implements RendererInterface
     private const array BLACK = [0, 0, 0];
 
     private const array WHITE = [255, 255, 255];
+
+    /**
+     * @throws MissingImageLibraryException when chillerlan/php-qrcode isn't installed
+     */
+    public function __construct()
+    {
+        if (! class_exists(QRCode::class)) {
+            throw new MissingImageLibraryException();
+        }
+    }
 
     public function png(Message $message, int $size = 120): string
     {

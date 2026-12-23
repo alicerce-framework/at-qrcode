@@ -21,9 +21,11 @@ test('Breaking a rule reports it, and nothing else', function (string $search, s
     'repeated field' => ['*C:PT', '*C:PT*C:PT', Rule::RepeatedField, 'C'],
     'field out of order' => ['*C:PT*D:FT', '*D:FT*C:PT', Rule::FieldOutOfOrder, 'C'],
     'empty field' => ['B:999999990', 'B:', Rule::EmptyField, 'B'],
-    'value too long' => ['B:999999990', 'B:'.str_repeat('9', 31), Rule::ValueTooLong, 'B'],
+    'value too long' => ['R:9999', 'R:99999', Rule::ValueTooLong, 'R'],
     'issuer with a wrong check digit' => ['A:123456789', 'A:123456780', Rule::InvalidIssuerTaxNumber, 'A'],
     'issuer with letters' => ['A:123456789', 'A:PT1234567', Rule::InvalidIssuerTaxNumber, 'A'],
+    'Portuguese customer with a wrong check digit' => ['B:999999990', 'B:123456780', Rule::InvalidCustomerTaxNumber, 'B'],
+    'Portuguese customer with letters' => ['B:999999990', 'B:PT999999990', Rule::InvalidCustomerTaxNumber, 'B'],
     'unknown country' => ['C:PT', 'C:XX', Rule::InvalidCountry, 'C'],
     'region as a country' => ['C:PT', 'C:PT-AC', Rule::InvalidCountry, 'C'],
     'unknown document type' => ['D:FT', 'D:XX', Rule::InvalidDocumentType, 'D'],
@@ -65,6 +67,7 @@ test('What AT allows is not reported', function (string $search, string $replace
     ;
 })->with([
     'foreign customer number with letters' => ['B:999999990*C:PT', 'B:B12345678*C:ES'],
+    'foreign customer number like a wrong Portuguese one' => ['B:999999990*C:PT', 'B:123456780*C:FR'],
     'country not known' => ['C:PT', 'C:Desconhecido'],
     'self-billed' => ['E:N', 'E:S'],
     'ATCUD number with leading zeros' => ['H:AAJFJFKPHK-3', 'H:AAJFJFKPHK-0003'],
