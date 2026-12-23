@@ -30,3 +30,25 @@ test('The image can be an SVG', function (): void {
 
     expect(simplexml_load_string($svg)->getName())->toBe('svg');
 });
+
+test('Drawing without the image library says how to install it', function (): void {
+    $script = <<<'PHP'
+        spl_autoload_register(static function (string $class) use ($argv): void {
+            $file = $argv[1].'/'.str_replace(['Alicerce\\AtQrCode\\', '\\'], ['', '/'], $class).'.php';
+
+            if (is_file($file)) {
+                require $file;
+            }
+        });
+
+        try {
+            new Alicerce\AtQrCode\Rendering\Renderer();
+        } catch (Alicerce\AtQrCode\Exceptions\MissingImageLibraryException $exception) {
+            echo $exception->getMessage();
+        }
+        PHP;
+
+    $output = shell_exec(implode(' ', array_map(escapeshellarg(...), [PHP_BINARY, '-r', $script, dirname(__DIR__, 2).'/src'])));
+
+    expect($output)->toBe('Drawing the QR code needs chillerlan/php-qrcode. Install it with "composer require chillerlan/php-qrcode".');
+});

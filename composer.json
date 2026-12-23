@@ -1,14 +1,8 @@
 {
-    "name": "alicerce-framework/at-qrcode",
+    "name": "alicerce/at-qrcode",
     "description": "Generator and validator for the QR code the Portuguese Tax Authority (AT) requires on invoices and other fiscal documents.",
     "type": "library",
-    "license": "proprietary",
-    "repositories": [
-        {
-            "type": "composer",
-            "url": "https://satis.bluebeetle.pt"
-        }
-    ],
+    "license": "MIT",
     "keywords": [
         "qrcode",
         "atcud",
@@ -25,14 +19,21 @@
     ],
     "require": {
         "php": "^8.4",
-        "ext-gd": "*",
-        "ext-mbstring": "*",
-        "chillerlan/php-qrcode": "^6.0"
+        "ext-mbstring": "*"
     },
     "require-dev": {
+        "ext-gd": "*",
+        "chillerlan/php-qrcode": "^6.0",
         "eufaturo/coding-standards": "dev-main",
         "khanamiryan/qrcode-detector-decoder": "^2.0",
         "pestphp/pest": "^5.0"
+    },
+    "conflict": {
+        "chillerlan/php-qrcode": "<6.0"
+    },
+    "suggest": {
+        "chillerlan/php-qrcode": "Needed to draw the QR code as an image (^6.0).",
+        "ext-gd": "Needed to draw the QR code as a PNG."
     },
     "autoload": {
         "psr-4": {

@@ -16,6 +16,7 @@ enum Rule: string
     case SeparatorInValue = 'separator_in_value';
     case InvalidAmount = 'invalid_amount';
     case InvalidIssuerTaxNumber = 'invalid_issuer_tax_number';
+    case InvalidCustomerTaxNumber = 'invalid_customer_tax_number';
     case InvalidCountry = 'invalid_country';
     case InvalidDocumentType = 'invalid_document_type';
     case InvalidDocumentStatus = 'invalid_document_status';
@@ -45,6 +46,7 @@ enum Rule: string
             self::AtcudNumberMismatch,
             self::ZeroAmount,
             self::NegativeAmount,
+            self::InvalidCustomerTaxNumber,
             self::TaxTotalMismatch,
             self::GrossTotalMismatch => Severity::Warning,
             default => Severity::Error,
